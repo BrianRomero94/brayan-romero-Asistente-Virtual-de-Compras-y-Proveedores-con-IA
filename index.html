@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brayan Steven Romero Montoya — Asistente Virtual de Compras y Proveedores con IA</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --secondary: #5850ec;
+      --accent: #0d3b8e;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #1a202c;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --tag-bg: #eff6ff;
+      --tag-color: #1a56db;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    nav a { display: inline-block; padding: 14px 16px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: all .2s; }
+    nav a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* HEADER */
+    header { background: linear-gradient(135deg, #1a56db 0%, #5850ec 100%); color: #fff; text-align: center; padding: 56px 24px 48px; }
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    header .role { font-size: clamp(1rem, 2.5vw, 1.25rem); font-weight: 400; opacity: .9; margin-bottom: 20px; }
+    .contact-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; margin-bottom: 28px; font-size: 14px; opacity: .9; }
+    .contact-row a { color: #fff; text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+    .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); border-radius: 20px; padding: 6px 16px; font-size: 13px; font-weight: 600; letter-spacing: .3px; }
+
+    /* MAIN */
+    main { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    /* SECTION */
+    section { margin-bottom: 40px; }
+    .section-title { font-size: 1.1rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
+
+    /* CARD */
+    .card { background: var(--card); border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 16px; }
+
+    /* PERFIL */
+    .perfil-text { font-size: 15px; color: var(--text); line-height: 1.75; }
+
+    /* SKILLS GRID */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skill-group h4 { font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { background: var(--tag-bg); color: var(--tag-color); border-radius: 20px; padding: 4px 13px; font-size: 12.5px; font-weight: 600; }
+    .tag.dark { background: #f0fdf4; color: #166534; }
+    .tag.purple { background: #f5f3ff; color: #5850ec; }
+    .tag.orange { background: #fff7ed; color: #9a3412; }
+
+    /* EXP CARDS */
+    .exp-card { border-left: 3px solid var(--primary); padding-left: 16px; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+    .exp-company { font-weight: 700; font-size: 15px; color: var(--text); }
+    .exp-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .exp-role { font-size: 13.5px; color: var(--primary); font-weight: 600; margin-bottom: 10px; }
+    .exp-list { margin: 0; padding-left: 18px; }
+    .exp-list li { font-size: 14px; color: var(--text); margin-bottom: 5px; line-height: 1.6; }
+    .logro { background: #eff6ff; border-radius: 6px; padding: 8px 12px; margin-top: 10px; font-size: 13.5px; color: #1e40af; font-weight: 600; }
+
+    /* FORMACION */
+    .edu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; }
+    .edu-name { font-size: 14.5px; font-weight: 600; }
+    .edu-inst { font-size: 13px; color: var(--muted); margin-top: 1px; }
+    .edu-year { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+    /* CERTS */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .cert-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .cert-name { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .cert-inst { font-size: 12px; color: var(--muted); }
+    .cert-highlight { border-color: var(--primary); border-left: 3px solid var(--primary); }
+
+    /* FOOTER */
+    footer { background: #1e293b; color: #94a3b8; text-align: center; padding: 28px 20px; font-size: 13px; }
+    footer a { color: #60a5fa; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#perfil">Perfil</a>
+  <a href="#habilidades">Habilidades</a>
+  <a href="#experiencia">Experiencia</a>
+  <a href="#formacion">Formación</a>
+  <a href="#certificaciones">Certificaciones</a>
+</nav>
+
+<header>
+  <h1>Brayan Steven Romero Montoya</h1>
+  <div class="role">Asistente Virtual de Compras y Proveedores con IA</div>
+  <div class="contact-row">
+    <span>📞 +57 311 420 1907</span>
+    <a href="mailto:Briianromerooo@gmail.com">✉ Briianromerooo@gmail.com</a>
+    <span>📍 Yumbo, Valle del Cauca, Colombia</span>
+    <a href="https://github.com/BrianRomero94" target="_blank">GitHub: BrianRomero94</a>
+  </div>
+  <div class="badge-row">
+    <span class="badge">100% Remoto</span>
+    <span class="badge">Compras &amp; Proveedores</span>
+    <span class="badge">IA Aplicada</span>
+    <span class="badge">Ingeniero Industrial</span>
+    <span class="badge">Esp. Gerencia de Proyectos</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- PERFIL -->
+  <section id="perfil">
+    <div class="section-title">Perfil Profesional</div>
+    <div class="card">
+      <p class="perfil-text">
+        Asistente Virtual de Compras y Proveedores con experiencia directa en gestión de cotizaciones,
+        evaluación de proveedores y seguimiento de órdenes de compra, adquirida en empresas como
+        <strong>MAC Johnson Controls</strong>, <strong>Summar Productividad</strong> y <strong>Rodiclar SAS</strong>.
+        Ingeniero Industrial con Especialización en Gerencia de Proyectos, certificado en Inteligencia Artificial
+        aplicada al análisis de datos.<br><br>
+        Dominio de herramientas de IA como <strong>Claude AI, ChatGPT, Gemini y KNIME</strong> para crear cuadros
+        comparativos de precios, analizar condiciones de proveedores y elaborar reportes de compras.
+        Trabajo <strong>100% remoto desde 2020</strong>, con alta autonomía, atención al detalle y seguimiento
+        sistemático de pedidos, facturas e incumplimientos.
+      </p>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <div class="section-title">Habilidades</div>
+    <div class="card">
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Compras y Proveedores</h4>
+          <div class="tags">
+            <span class="tag">Gestión de cotizaciones</span>
+            <span class="tag">Órdenes de compra</span>
+            <span class="tag">Seguimiento de pedidos</span>
+            <span class="tag">Cuadros comparativos</span>
+            <span class="tag">Base de datos proveedores</span>
+            <span class="tag">Negociación</span>
+            <span class="tag">Control de facturas</span>
+            <span class="tag">Auditoría ISO 9001</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Inteligencia Artificial</h4>
+          <div class="tags">
+            <span class="tag purple">Claude AI</span>
+            <span class="tag purple">ChatGPT</span>
+            <span class="tag purple">Gemini</span>
+            <span class="tag purple">Grok</span>
+            <span class="tag purple">KNIME</span>
+            <span class="tag purple">Prompts profesionales</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Datos y Análisis</h4>
+          <div class="tags">
+            <span class="tag dark">Excel Avanzado</span>
+            <span class="tag dark">Google Sheets</span>
+            <span class="tag dark">Python</span>
+            <span class="tag dark">KNIME Analytics</span>
+            <span class="tag dark">Reportes de compras</span>
+            <span class="tag dark">SIESA 8.5</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Herramientas</h4>
+          <div class="tags">
+            <span class="tag orange">Google Workspace</span>
+            <span class="tag orange">Microsoft Office</span>
+            <span class="tag orange">Trello</span>
+            <span class="tag orange">Microsoft Project</span>
+            <span class="tag orange">Canva</span>
+            <span class="tag orange">WhatsApp Business</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="section-title">Experiencia Laboral</div>
+
+    <div class="card exp-card">
+      <div class="exp-header">
+        <span class="exp-company">Asesor Independiente — Proyectos Académicos</span>
+        <span class="exp-date">2019 – presente</span>
+      </div>
+      <div class="exp-role">Trabajo remoto 100% | Yumbo, Colombia</div>
+      <ul class="exp-list">
+        <li>Coordino de forma remota la recepción, gestión documental y entrega de proyectos para múltiples clientes, con seguimiento de acuerdos y plazos.</li>
+        <li>Elaboro reportes de avance, bases de datos de clientes y registros de servicios con apoyo de Claude AI, ChatGPT y Gemini.</li>
+        <li>Mantengo comunicación directa con clientes vía WhatsApp y correo, garantizando el cumplimiento de compromisos.</li>
+        <li>Apoyo en equipo la gestión de contenido digital para cuentas en Instagram y Facebook.</li>
+      </ul>
+      <div class="logro">⭐ Satisfacción del 95% · Cartera de clientes +50% mediante seguimiento proactivo.</div>
+    </div>
+
+    <div class="card exp-card">
+      <div class="exp-header">
+        <span class="exp-company">Summar Productividad — Cali, Colombia</span>
+        <span class="exp-date">Ene – Ago 2019</span>
+      </div>
+      <div class="exp-role">Asistente de Compras y Comercial</div>
+      <ul class="exp-list">
+        <li>Coordiné la gestión de proveedores, asegurando el abastecimiento continuo de materiales e insumos.</li>
+        <li>Solicité, organicé y comparé cotizaciones, elaborando cuadros comparativos de precios, tiempos de entrega y condiciones.</li>
+        <li>Preparé órdenes de compra y realicé seguimiento a pedidos, verificando que los entregables correspondieran con lo solicitado.</li>
+        <li>Automaticé procesos de compras con herramientas digitales, optimizando el flujo de trabajo.</li>
+      </ul>
+      <div class="logro">⭐ −20% en tiempos de entrega · +30% en eficiencia operativa del área de compras.</div>
+    </div>
+
+    <div class="card exp-card">
+      <div class="exp-header">
+        <span class="exp-company">Rodiclar SAS — Cali, Colombia</span>
+        <span class="exp-date">Ago 2018 – Ene 2019</span>
+      </div>
+      <div class="exp-role">Auxiliar Logístico, Administrativo y de Compras</div>
+      <ul class="exp-list">
+        <li>Ejecuté procesos de recepción, almacenamiento y despacho, verificando que productos recibidos correspondieran con órdenes de compra.</li>
+        <li>Optimicé la cadena de suministro mediante negociación estratégica con proveedores, identificando oportunidades de ahorro.</li>
+        <li>Registré novedades, retrasos e incumplimientos, manteniendo actualizada la base de datos de entregas.</li>
+      </ul>
+      <div class="logro">⭐ −25% errores de inventario · −10% costos operativos con negociación estratégica.</div>
+    </div>
+
+    <div class="card exp-card">
+      <div class="exp-header">
+        <span class="exp-company">MAC Johnson Controls — Cali, Colombia</span>
+        <span class="exp-date">Dic 2017 – Jun 2018</span>
+      </div>
+      <div class="exp-role">Practicante — Área de Compras (Fabricante de baterías para vehículos)</div>
+      <ul class="exp-list">
+        <li>Analicé cotizaciones y seleccioné proveedores adecuados conforme a las necesidades de insumos.</li>
+        <li>Realicé seguimiento a órdenes de compra, pedidos y entregas, registrando novedades e incumplimientos.</li>
+        <li>Organicé contratos, propuestas y documentos de proveedores, manteniendo actualizada la base de datos del área.</li>
+      </ul>
+      <div class="logro">⭐ −15% en costos vía negociación · +40% eficiencia en compras.</div>
+    </div>
+
+    <div class="card exp-card">
+      <div class="exp-header">
+        <span class="exp-company">Distribuidora La "Máxima" Ltda — Yumbo, Colombia</span>
+        <span class="exp-date">2012 – 2013</span>
+      </div>
+      <div class="exp-role">Auxiliar Logístico y de Ventas</div>
+      <ul class="exp-list">
+        <li>Manejé inventarios de productos, asegurando rotación adecuada y reducción de desperdicios.</li>
+        <li>Automaticé registros administrativos de compras y ventas mejorando la trazabilidad.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FORMACION -->
+  <section id="formacion">
+    <div class="section-title">Formación Académica</div>
+    <div class="card">
+      <div class="edu-item">
+        <div><div class="edu-name">Especialización en Gerencia de Proyectos</div><div class="edu-inst">Corporación Universitaria Centro Superior</div></div>
+        <div class="edu-year">2022</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="edu-name">Ingeniería Industrial</div><div class="edu-inst">Corporación Universitaria Centro Superior</div></div>
+        <div class="edu-year">2021</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="edu-name">Tecnología en Gestión de la Producción</div><div class="edu-inst">Corporación Universitaria Centro Superior</div></div>
+        <div class="edu-year">2018</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="edu-name">Técnico Contable</div><div class="edu-inst">SENA — Servicio Nacional de Aprendizaje</div></div>
+        <div class="edu-year">2011–2012</div>
+      </div>
+      <div class="edu-item">
+        <div><div class="edu-name">Bachiller Comercial en Contabilidad</div><div class="edu-inst">Liceo Comercial de Yumbo</div></div>
+        <div class="edu-year">2012</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICACIONES -->
+  <section id="certificaciones">
+    <div class="section-title">Certificaciones</div>
+    <div class="cert-grid">
+      <div class="cert-item cert-highlight">
+        <div class="cert-name">IA — Análisis de Datos para Inteligencia Artificial</div>
+        <div class="cert-inst">EAFIT / Oracle Next Education</div>
+      </div>
+      <div class="cert-item cert-highlight">
+        <div class="cert-name">IA — Creación de Modelos con KNIME</div>
+        <div class="cert-inst">EAFIT / Oracle Next Education</div>
+      </div>
+      <div class="cert-item cert-highlight">
+        <div class="cert-name">IA — Matemáticas para Inteligencia Artificial</div>
+        <div class="cert-inst">EAFIT / Oracle Next Education</div>
+      </div>
+      <div class="cert-item cert-highlight">
+        <div class="cert-name">Programa de Inteligencia Artificial Nivel I — 516 h</div>
+        <div class="cert-inst">EAFIT</div>
+      </div>
+      <div class="cert-item cert-highlight">
+        <div class="cert-name">Programa de Inteligencia Artificial Nivel II — 352 h</div>
+        <div class="cert-inst">Academy by Polygonus</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Fundamentos de ChatGPT y Optimización de Resultados</div>
+        <div class="cert-inst">Santander Open Academy</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">ChatGPT: Optimizando la Calidad de los Resultados</div>
+        <div class="cert-inst">Oracle Next Education / Alura</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Auditoría Interna en Calidad — NTC ISO 9001</div>
+        <div class="cert-inst">SENA</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Contabilidad en las Organizaciones</div>
+        <div class="cert-inst">SENA</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Diplomado en Metodología de la Investigación con IA</div>
+        <div class="cert-inst">Corporación Latinoamericana de Educación Virtual</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Habilidades Blandas para la Industria Digital</div>
+        <div class="cert-inst">EAFIT / Oracle Next Education</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Scrum Fundamentals Certified</div>
+        <div class="cert-inst">SCRUMstudy</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Fundamentos de Agilidad — Transformación Ágil</div>
+        <div class="cert-inst">Oracle Next Education / Alura</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Boot Camp: Asistente Virtual con IA (Sesiones 1–4)</div>
+        <div class="cert-inst">Proyecto Grow Up — 2026</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Marketing 360°</div>
+        <div class="cert-inst">EIDOS Global</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Brayan Steven Romero Montoya · Yumbo, Valle del Cauca, Colombia</p>
+  <p style="margin-top:6px">
+    <a href="mailto:Briianromerooo@gmail.com">Briianromerooo@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/BrianRomero94" target="_blank">GitHub: BrianRomero94</a>
+  </p>
+</footer>
+
+</body>
+</html>
